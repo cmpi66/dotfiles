@@ -1,4 +1,3 @@
-# fix crashes when using igpu instead of gpu
 import os
 
 igpu_link = "/dev/dri/by-path/pci-0000:19:00.0-render"
@@ -11,8 +10,8 @@ import catppuccin
 config.load_autoconfig()
 
 # last argument (optional, default is False): enable the plain look for the menu rows
-# catppuccin.setup(c, "macchiato", True)
-catppuccin.setup(c, "latte", True)
+catppuccin.setup(c, "macchiato", True)
+# catppuccin.setup(c, "latte", True)
 
 # fonts
 c.fonts.default_family = []

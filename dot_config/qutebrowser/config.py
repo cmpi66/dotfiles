@@ -10,7 +10,6 @@
 ##   qute://help/configuring.html
 ##   qute://help/settings.html
 
-# fix crashes when using igpu instead of gpu
 import os
 
 igpu_link = "/dev/dri/by-path/pci-0000:19:00.0-render"
@@ -25,8 +24,8 @@ config.load_autoconfig()
 # set the flavor you'd like to use
 # valid options are 'mocha', 'macchiato', 'frappe', and 'latte'
 # last argument (optional, default is False): enable the plain look for the menu rows
-catppuccin.setup(c, "latte", True)
-# catppuccin.setup(c, "macchiato", True)
+# catppuccin.setup(c, "latte", True)
+catppuccin.setup(c, "macchiato", True)
 
 # fonts
 c.fonts.default_family = []
