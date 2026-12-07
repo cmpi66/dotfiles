@@ -50,11 +50,11 @@ Again, most of the programs I use are basically CLI/TUIs that are well regarded/
 - `Mod+D` -- launch rofi run
 - `Mod+Shift+S` -- launch rofi passmenu
 - `Mod+Enter` -- launch terminal(kitty)
-- `Mod+Shift+Enter` -- launch tmux session viewer (newt)
+- `Mod+Shift+Enter` -- launch tmux session viewer (sesh)
 - `Mod+E` -- launch aerc (email)
 - `Mod+Shift+E` -- launch miniflux(in browser)
 - `Mod+W` -- launch browser (qutebrowser)
-- `Mod+Shift+W` -- launch tmux quick sessions
+<!-- - `Mod+Shift+W` -- launch tmux quick sessions -->
 - `Mod+R` -- open currently reading pdf
 - `Mod+Shift+R` -- open pdf/epub picker
 - `Mod+N` -- launch system monitor (btop)
