@@ -54,7 +54,7 @@ Again, most of the programs I use are basically CLI/TUIs that are well regarded/
 - `Mod+E` -- launch aerc (email)
 - `Mod+Shift+E` -- launch miniflux(in browser)
 - `Mod+W` -- launch browser (qutebrowser)
-<!-- - `Mod+Shift+W` -- launch tmux quick sessions -->
+- `Mod+Shift+W` -- drop down terminal (kitty)
 - `Mod+R` -- open currently reading pdf
 - `Mod+Shift+R` -- open pdf/epub picker
 - `Mod+N` -- launch system monitor (btop)
