@@ -10,11 +10,32 @@
 ##   qute://help/configuring.html
 ##   qute://help/settings.html
 
-import os
+# import os
+#
+# igpu_link = "/dev/dri/by-path/pci-0000:19:00.0-render"
+# if os.path.exists(igpu_link):
+#     c.qt.args.append(f"render-node-override={os.path.realpath(igpu_link)}")
+import glob, os
 
-igpu_link = "/dev/dri/by-path/pci-0000:19:00.0-render"
-if os.path.exists(igpu_link):
-    c.qt.args.append(f"render-node-override={os.path.realpath(igpu_link)}")
+
+def display_render_node():
+    """Render node of the GPU that has a connected monitor."""
+    for status in sorted(glob.glob("/sys/class/drm/card*-*/status")):
+        with open(status) as f:
+            if f.read().strip() != "connected":
+                continue
+        card = os.path.basename(os.path.dirname(status)).split("-")[
+            0
+        ]  # card0-DP-1 -> card0
+        nodes = glob.glob(f"/sys/class/drm/{card}/device/drm/renderD*")
+        if nodes:
+            return "/dev/dri/" + os.path.basename(nodes[0])
+    return None
+
+
+node = display_render_node()
+if node:
+    c.qt.args.append(f"render-node-override={node}")
 
 import catppuccin
 
