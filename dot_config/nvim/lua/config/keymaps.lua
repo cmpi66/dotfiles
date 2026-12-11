@@ -22,6 +22,10 @@ vim.keymap.set("n", "<leader>zl", function()
   notes.new_note("~/.local/share/notes/zettlekasten/literature")
 end, { desc = "Notes: New Literature note" })
 
+vim.keymap.set("n", "<leader>zP", function()
+  notes.new_note("~/.local/share/notes/zettlekasten/project", { prefix = "project" })
+end, { desc = "Notes: New Project note" })
+
 -- ── Linking / search (Snacks) ──────────────────────────────────────────────────
 -- vim.keymap.set("n", "<leader>zb", notes.search_backlinks, { desc = "Notes: Backlinks to current" })
 -- vim.keymap.set("v", "<leader>zg", notes.search_visual, { desc = "Notes: Grep visual selection" })

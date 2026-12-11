@@ -183,7 +183,9 @@ end
 
 M.current_root = current_root
 
-function M.new_note(dir)
+-- opts.prefix: use a fixed prefix (e.g. "project") instead of the random id
+function M.new_note(dir, opts)
+  opts = opts or {}
   local root = current_root()
   dir = dir or root
   dir = vim.fn.expand(dir)
@@ -197,10 +199,17 @@ function M.new_note(dir)
     return
   end
 
-  local id = random_id()
+  local id = opts.prefix or random_id()
   local safe = title:gsub("[^%w%s%-]", ""):gsub("%s+", "-"):lower()
   local filename = ("%s-%s.md"):format(id, safe)
   local path = path_join(dir, filename)
+
+  -- a fixed prefix has no random id to keep names unique, so open an existing note instead of adding a second header
+  if vim.fn.filereadable(path) == 1 then
+    vim.cmd("e " .. path)
+    vim.notify("Already exists: " .. rel_to_root(path, root), vim.log.levels.WARN)
+    return
+  end
 
   vim.cmd("e " .. path)
 
