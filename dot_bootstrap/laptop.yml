@@ -224,7 +224,6 @@
           - tcpdump
           - tealdeer
           - tk
-          - tmux
           - traceroute
           - transmission-cli
           - tree
@@ -242,7 +241,6 @@
           - wl-clipboard
           - xdg-desktop-portal
           - w3m
-          - yt-dlp
           - yubikey-manager
           - zathura
           - zathura-pdf-mupdf
