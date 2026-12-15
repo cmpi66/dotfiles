@@ -1,14 +1,14 @@
 name: ja
-root: ~/media/sec-future/resume/sec-resume/per-role-resumes/
+root: /mnt/workstations/media/sec-future/resume/sec-resume/per-role-resumes/
 
 windows:
   - scim:
-      root: ~/media/sec-future/resume/sec-resume/per-role-resumes/app-tracker/
+      root: /mnt/workstations/media/sec-future/resume/sec-resume/per-role-resumes/app-tracker/
       panes:
         - TERM=xterm-256color sc-im --quiet jobapps-2025-new.csv
 
   - search:
-      root: ~/media/sec-future/resume/sec-resume/per-role-resumes/app-tracker/
+      root: /mnt/workstations/media/sec-future/resume/sec-resume/per-role-resumes/app-tracker/
       panes:
         - zsh -i
 

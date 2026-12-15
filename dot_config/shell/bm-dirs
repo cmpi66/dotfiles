@@ -3,7 +3,7 @@ cac ~/.cache
 cf  ~/.config
 D   ~/dl
 rs  ~/.local/share
-M   ~/media
-m   ~/.local/share/music
+M   /mnt/workstations/media
+m   /mnt/workstations/music/
 mn  /mnt
 sc  ~/.local/bin
