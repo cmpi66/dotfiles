@@ -24,12 +24,12 @@ These are still Luke Smith-esque with my tweaks.
 
 It turns out scrolling/niri was not a meme. It's extremely useful when combined with groups/tabs. I do keep the amount of windows open per workspace to a minimum anyway, but it's still nice when a new window *doesn't* resize itself. I live mostly in the terminal and use tmux to manage most of my terminal windows and use sessions per task/project. The only GUI programs I use are below:
 
-
 <br>
 
 - Browser
 - Anki
 - Zathura/PDF viewer
+- Remmina
 - Gimp (in the future for YT)
 - Darktable (in the future for YT)
 - OBS (in the future for YT)
