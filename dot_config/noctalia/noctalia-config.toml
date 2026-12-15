@@ -20,10 +20,11 @@ order = [ "default" ]
 
     [bar.default]
     auto_hide = false
-    background_opacity = 1.0
+    background_opacity = 0.79999998211860657
     border = "outline_variant"
     border_width = 0.0
     capsule = true
+    capsule_border = "surface_container_highest"
     capsule_fill = "surface_container"
     capsule_group = []
     capsule_opacity = 1.0
@@ -31,7 +32,7 @@ order = [ "default" ]
     capsule_thickness = 0.83999998494982719
     center = [ "workspaces", "taskbar" ]
     concave_edge_corners = false
-    contact_shadow = false
+    contact_shadow = true
     enabled = true
     end = [ "widget", "bar", "weather", "tray", "notifications", "volume", "battery", "clock" ]
     font_weight = 700
