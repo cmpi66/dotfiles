@@ -84,10 +84,10 @@ alias pfvpup="doas wg-quick up pfwg0"
 alias pfvpdown="doas wg-quick down pfwg0"
 {{- end }}
 
-{{- if or (eq .chezmoi.hostname "gentoobox") (eq .chezmoi.hostname "gentooframe") }}
-alias mediasync="rsync --archive --verbose --delete-after --update --checksum /home/chris/media/ chris@artixframe:/home/chris/media/"
-alias musicsync="rsync --archive --verbose --delete-after --update --checksum /home/chris/.local/share/music/ chris@artixframe:/home/chris/.local/share/music/"
-{{- end }}
+# {{- if or (eq .chezmoi.hostname "gentoobox") (eq .chezmoi.hostname "gentooframe") }}
+# alias mediasync="rsync --archive --verbose --delete-after --update --checksum /home/chris/media/ chris@artixframe:/home/chris/media/"
+# alias musicsync="rsync --archive --verbose --delete-after --update --checksum /home/chris/.local/share/music/ chris@artixframe:/home/chris/.local/share/music/"
+# {{- end }}
 
 se() {
   choice="$(fd -L --type f . "$HOME/.local/bin" | sed "s|$HOME/.local/bin/||" | fzf)"
@@ -148,7 +148,7 @@ nsync() {
 
 gst-all() {
   local r out
-  for r in ~/code/*/.git(N:h); do
+  for r in ~/.local/share/{repos,notes}/*/.git(N:h); do
     out=$(git -C $r status -sb 2>/dev/null)
     # header contains [ahead/behind/gone], or there's any line after the header = dirty
     [[ $out == *'['* || $(wc -l <<<$out) -gt 1 ]] && echo "${r:t}: ${out%%$'\n'*}"

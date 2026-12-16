@@ -56,7 +56,7 @@ order = [ "default" ]
     shadow = true
     show_on_workspace_switch = true
     smart_auto_hide = false
-    start = [ "cpu", "ram", "temp", "active_window", "media" ]
+    start = [ "cpu", "ram", "temp", "active_window" ]
     thickness = 25
     widget_spacing = 6
 
@@ -729,16 +729,16 @@ transition_on_startup = false
     recursive = true
 
     [wallpaper.default]
-    path = "/home/chris/.local/share/wallpapers/533438ldsdl.jpg"
+    path = "/home/chris/.local/share/wallpapers/thiemeyer_road_to_samarkand.jpg"
 
     [wallpaper.last]
-    path = "/home/chris/.local/share/wallpapers/533438ldsdl.jpg"
+    path = "/home/chris/.local/share/wallpapers/thiemeyer_road_to_samarkand.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/chris/.local/share/wallpapers/533438ldsdl.jpg"
+    path = "/home/chris/.local/share/wallpapers/thiemeyer_road_to_samarkand.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/chris/.local/share/wallpapers/533438ldsdl.jpg"
+    path = "/home/chris/.local/share/wallpapers/thiemeyer_road_to_samarkand.jpg"
 
 [weather]
 effects = true
