@@ -1,0 +1,109 @@
+;; Kanata config: Corne 3x5 layout ported to the Framework 13 built-in keyboard.
+;; Written and tested against kanata v1.12.0.
+;;
+;; Emergency exit (always works, checked on raw input before this config):
+;;   press Left Ctrl + Space + Esc together.
+
+(defcfg
+  ;; Only grab the built-in keyboard. Without this, kanata grabs every
+  ;; keyboard, including the Corne, and would stack these home row mods
+  ;; on top of the ZMK ones.
+  linux-dev-names-include ("AT Translated Set 2 keyboard")
+
+  ;; Keys outside defsrc (Esc, Tab, Enter, Backspace, Shift, number row ...)
+  ;; keep working as normal, and kanata still sees them for tap-hold logic.
+  process-unmapped-keys yes
+
+  ;; Required by defchordsv2 (combos).
+  concurrent-tap-hold yes
+)
+
+;; The 3x5 area plus the three thumb-reachable keys.
+(defsrc
+  q    w    e    r    t    y    u    i    o    p
+  a    s    d    f    g    h    j    k    l    ;
+  z    x    c    v    b    n    m    ,    .    /
+            lalt spc  ralt
+)
+
+;; ---------------------------------------------------------------------
+;; Home row mod timing, by MODIFIER (same as the Ferris / ZMK config):
+;;   Ctrl, Shift  -> 165 ms hold, 165 ms tap-then-hold repeat window
+;;   Alt,  Super  -> 200 ms hold, 200 ms tap-then-hold repeat window
+;;
+;; tap-hold-tap-keys = ZMK tap-preferred + positional hold-tap:
+;;   * hold only after the full timeout (other keys never force an early hold)
+;;   * pressing a same-hand key from the list resolves it as a tap at once
+;;   * same-hand home row mods are left out of the list so mods can stack
+;; ---------------------------------------------------------------------
+(defvar
+  fast 165
+  slow 200
+  left-tap  (q w e r t g z x c v b)
+  right-tap (y u i o p h n m , . /)
+)
+
+(defalias
+  ;; layer toggles (layer-switch = stays on until switched again)
+  num  (layer-switch num)
+  nav  (layer-switch nav)
+  base (layer-switch base)
+
+  ;; base layer home row: Ctrl Alt Super Shift | Shift Super Alt Ctrl
+  hA (tap-hold-tap-keys $fast $fast a lctl $left-tap)
+  hS (tap-hold-tap-keys $slow $slow s lalt $left-tap)
+  hD (tap-hold-tap-keys $slow $slow d lmet $left-tap)
+  hF (tap-hold-tap-keys $fast $fast f lsft $left-tap)
+  hJ (tap-hold-tap-keys $fast $fast j rsft $right-tap)
+  hK (tap-hold-tap-keys $slow $slow k rmet $right-tap)
+  hL (tap-hold-tap-keys $slow $slow l ralt $right-tap)
+  hSC (tap-hold-tap-keys $fast $fast ; rctl $right-tap)
+
+  ;; number layer home row: 1 2 3 4 | 7 8 9 0
+  n1 (tap-hold-tap-keys $fast $fast 1 lctl $left-tap)
+  n2 (tap-hold-tap-keys $slow $slow 2 lalt $left-tap)
+  n3 (tap-hold-tap-keys $slow $slow 3 lmet $left-tap)
+  n4 (tap-hold-tap-keys $fast $fast 4 lsft $left-tap)
+  n7 (tap-hold-tap-keys $fast $fast 7 rsft $right-tap)
+  n8 (tap-hold-tap-keys $slow $slow 8 rmet $right-tap)
+  n9 (tap-hold-tap-keys $slow $slow 9 ralt $right-tap)
+  n0 (tap-hold-tap-keys $fast $fast 0 rctl $right-tap)
+
+  ;; nav layer, left hand only: F11 F12 Delete, plain Shift on the index key
+  g11 (tap-hold-tap-keys $fast $fast f11 lctl $left-tap)
+  g12 (tap-hold-tap-keys $slow $slow f12 lalt $left-tap)
+  gDL (tap-hold-tap-keys $slow $slow del lmet $left-tap)
+)
+
+(deflayer base
+  q    w    e    r    t    y    u    i    o    p
+  @hA  @hS  @hD  @hF  g    h    @hJ  @hK  @hL  @hSC
+  z    x    c    v    b    n    m    ,    .    /
+            @num spc  @nav
+)
+
+(deflayer num
+  S-1  S-2  S-3  S-4  S-5  S-6  S-7  S-8  S-9  S-0
+  @n1  @n2  @n3  @n4  5    6    @n7  @n8  @n9  @n0
+  [    ]    S-[  S-]  grv  min  =    S-=  .    S-\
+            @base spc @nav
+)
+
+(deflayer nav
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10
+  @g11 @g12 @gDL lsft XX   left down up   rght \
+  XX   XX   XX   XX   XX   home pgdn pgup end  XX
+            @base spc @base
+)
+
+;; Combos (same keys as the Corne). 50 ms = ZMK's default combo timeout.
+(defchordsv2
+  (f j)       esc                    50 first-release ()
+  (v m)       S-min                  50 first-release ()
+  (r u)       min                    50 first-release ()
+  (a ;)       (caps-word-toggle 5000) 50 first-release ()
+  (e i)       apos                   50 first-release ()
+  (c ,)       S-apos                 50 first-release ()
+  (w o)       prtsc                  50 first-release ()
+  (lalt ralt) @base                  50 first-release (base)
+)

@@ -1,6 +1,6 @@
 spawn-at-startup "dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 spawn-at-startup "hypridle"
-spawn-at-startup "remapd"
+// spawn-at-startup "remapd"
 spawn-sh-at-startup "[ -f $HOME/.local/share/.syncthing_ready ] && syncthing --no-browser"
 spawn-at-startup "mpd"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
@@ -16,6 +16,7 @@ spawn-sh-at-startup "mpd-mpris"
 spawn-at-startup "laptop-calibration"
 spawn-sh-at-startup "brightnessctl set 50%"
 spawn-at-startup "pipewire"
+spawn-sh-at-startup "kanata -c ~/.config/kanata/kanata.kbd"
 
 {{- else }}
 spawn-at-startup "gentoo-pipewire-launcher"

@@ -25,6 +25,7 @@ install.sh
 .local/bin/laptop-archwiki
 .config/BOE_CQ_______NE135FBM_N41_03.icm
 .config/pipewire
+.config/kanata
 {{- end }}
 
 {{- if and (ne .chezmoi.hostname "gentoobox") (ne .chezmoi.hostname "gentooframe") }}
