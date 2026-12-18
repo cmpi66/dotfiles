@@ -37,6 +37,7 @@ install.sh
 
 {{ if not (stat (joinPath .chezmoi.homeDir ".config/age/chezmoi-key.txt")) }}
 .abook
+.ssh/config
 .config/bmks
 .config/espanso
 .config/newsboat
