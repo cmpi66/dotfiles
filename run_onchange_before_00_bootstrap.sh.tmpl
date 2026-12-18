@@ -1,25 +1,21 @@
+{{- /*
+  Renders to nothing (so chezmoi skips it and records no hash) when:
+    - SKIP_ANSIBLE is set:      SKIP_ANSIBLE=1 chezmoi apply
+    - ansible-playbook isn't installed (e.g. a fresh box or a container)
+  DevPod is also excluded in .chezmoiignore (00_bootstrap.sh).
+*/ -}}
+{{- if and (not (env "SKIP_ANSIBLE")) (lookPath "ansible-playbook") -}}
 #!/bin/sh
 set -eu
 
-# playbook hash:
 {{ if or (eq .chezmoi.hostname "artixbox") (eq .chezmoi.hostname "artixframe") -}}
-# {{ include "dot_bootstrap/laptop.yml" | sha256sum }}
-{{- $playbook := "dot_bootstrap/laptop.yml" }}
-{{- else -}}
-# {{ include "dot_bootstrap/desktop.yml" | sha256sum }}
-{{- $playbook := "dot_bootstrap/desktop.yml" }}
-{{- end }}
-
-if ! command -v ansible-playbook >/dev/null 2>&1; then
-    echo "[!] ansible-playbook not found — install ansible first" >&2
-    exit 1
-fi
-
-{{ if or (eq .chezmoi.hostname "artixbox") (eq .chezmoi.hostname "artixframe") -}}
+# playbook hash: {{ include "dot_bootstrap/laptop.yml" | sha256sum }}
 ansible-galaxy collection install kewlfft.aur
 ansible-playbook {{ joinPath .chezmoi.sourceDir "dot_bootstrap/laptop.yml" | quote }} --ask-become-pass
 echo "Laptop bootstrap complete."
 {{- else -}}
+# playbook hash: {{ include "dot_bootstrap/desktop.yml" | sha256sum }}
 ansible-playbook {{ joinPath .chezmoi.sourceDir "dot_bootstrap/desktop.yml" | quote }} --ask-become-pass
 echo "Desktop bootstrap complete."
 {{- end }}
+{{ end -}}
