@@ -170,6 +170,7 @@
           - mpc
           - mpd
           - mpv
+          - mosh
           - ncdu
           - ncmpcpp
           - net-tools
@@ -232,6 +233,7 @@
           - urlscan
           - vim
           - wayland-protocols
+          - wayvnc
           - wf-recorder
           - wget
           - whois

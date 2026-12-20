@@ -16,14 +16,19 @@
 
   ;; Required by defchordsv2 (combos).
   concurrent-tap-hold yes
+
+  ;; Move X and Y together, like ZMK's mouse keys (smooth diagonals).
+  movemouse-smooth-diagonals yes
 )
 
-;; The 3x5 area plus the three thumb-reachable keys.
+;; The 3x5 area, the three thumb-reachable keys, and the laptop's own
+;; Tab / Enter / Backspace (the Corne's other thumb keys; used by the mouse layer).
 (defsrc
   q    w    e    r    t    y    u    i    o    p
   a    s    d    f    g    h    j    k    l    ;
   z    x    c    v    b    n    m    ,    .    /
             lalt spc  ralt
+  tab  ret  bspc
 )
 
 ;; ---------------------------------------------------------------------
@@ -41,6 +46,16 @@
   slow 200
   left-tap  (q w e r t g z x c v b)
   right-tap (y u i o p h n m , . /)
+
+  ;; Mouse cursor speed (mouse layer H J K L). Tune these four:
+  ;;   m-step  ms between cursor steps
+  ;;   m-ramp  ms to reach top speed
+  ;;   m-min   first step in px (fine aim)
+  ;;   m-max   top step in px (20 px / 16 ms = ~1250 px/s)
+  m-step 16
+  m-ramp 200
+  m-min  1
+  m-max  20
 )
 
 (defalias
@@ -48,6 +63,18 @@
   num  (layer-switch num)
   nav  (layer-switch nav)
   base (layer-switch base)
+  mse  (layer-switch mouse)
+
+  ;; Mouse: cursor speed set by m-* in defvar above.
+  ;;   scroll: constant 10 notches/s = 1 notch (120 units) every 100 ms (ZMK default)
+  ml (movemouse-accel-left  $m-step $m-ramp $m-min $m-max)
+  md (movemouse-accel-down  $m-step $m-ramp $m-min $m-max)
+  mu (movemouse-accel-up    $m-step $m-ramp $m-min $m-max)
+  mr (movemouse-accel-right $m-step $m-ramp $m-min $m-max)
+  wl (mwheel-left  100 120)
+  wd (mwheel-down  100 120)
+  wu (mwheel-up    100 120)
+  wr (mwheel-right 100 120)
 
   ;; base layer home row: Ctrl Alt Super Shift | Shift Super Alt Ctrl
   hA (tap-hold-tap-keys $fast $fast a lctl $left-tap)
@@ -80,6 +107,7 @@
   @hA  @hS  @hD  @hF  g    h    @hJ  @hK  @hL  @hSC
   z    x    c    v    b    n    m    ,    .    /
             @num spc  @nav
+  tab  ret  bspc
 )
 
 (deflayer num
@@ -87,13 +115,28 @@
   @n1  @n2  @n3  @n4  5    6    @n7  @n8  @n9  @n0
   [    ]    S-[  S-]  grv  min  =    S-=  .    S-\
             @base spc @nav
+  tab  ret  bspc
 )
 
 (deflayer nav
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10
-  @g11 @g12 @gDL lsft XX   left down up   rght \
+  @g11 @g12 @gDL lsft @mse left down up   rght \
   XX   XX   XX   XX   XX   home pgdn pgup end  XX
             @base spc @base
+  tab  ret  bspc
+)
+
+;; Mouse layer: entered from G on nav.
+;;   H J K L  = move cursor      N M , .  = scroll left / down / up / right
+;;   A S D F  = plain Ctrl Alt Super Shift (Ctrl/Shift-click)
+;;   Space = left click, Enter = right click, Tab = middle click, Backspace = back
+;;   Left Alt = back to base, Right Alt = back to nav
+(deflayer mouse
+  XX   XX   XX   XX   XX   XX   XX   XX   XX   XX
+  lctl lalt lmet lsft XX   @ml  @md  @mu  @mr  XX
+  XX   XX   XX   XX   XX   @wl  @wd  @wu  @wr  XX
+            @base mlft @nav
+  mmid mrgt mbck
 )
 
 ;; Combos (same keys as the Corne). 50 ms = ZMK's default combo timeout.
@@ -104,6 +147,6 @@
   (a ;)       (caps-word-toggle 5000) 50 first-release ()
   (e i)       apos                   50 first-release ()
   (c ,)       S-apos                 50 first-release ()
-  (w o)       prtsc                  50 first-release ()
-  (lalt ralt) @base                  50 first-release (base)
+  (q p)       prtsc                  50 first-release ()
+  (lalt ralt) @base                  50 first-release (base mouse)
 )
