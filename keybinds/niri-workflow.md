@@ -60,12 +60,9 @@ Again, most of the programs I use are basically CLI/TUIs that are well regarded/
 - `Mod+N` -- launch system monitor (btop)
 - `Mod+A` -- launch address book(abook)
 - `Mod+M` -- launch music player (ncmpcpp)
-- `Mod+Y` -- left click mouse
 - `Mod+Shift+Y` -- launch wiremix (audio control)
 - `Mod+T` -- launch torrent UI (stig)
 - `Mod+Shift+T` -- toggle transmission daemon
-- `Ctrl+;` -- move mouse left
-- `Ctrl+'` -- move mouse right
 
 <br>
 
