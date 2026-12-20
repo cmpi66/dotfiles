@@ -10,6 +10,8 @@ flock -n /tmp/music.lock /usr/bin/rclone copy --s3-upload-cutoff=0 --transfers 2
 flock -n /tmp/inbox.lock /usr/bin/rclone sync --s3-upload-cutoff=0 --transfers 20 --retries 5 /home/chris/.local/share/notes/inbox IdriveEncrypt:inbox
 ~/.local/bin/anki-backup.sh
 
+# add concepts info, i guess i forgot about it this entire time?
+
 # refresh-times command to update when changing location of source
 # but better to do rsync -a instead to avoid this issue in the first place
 # flock -n /tmp/music.lock /usr/bin/rclone copy -v --refresh-times \

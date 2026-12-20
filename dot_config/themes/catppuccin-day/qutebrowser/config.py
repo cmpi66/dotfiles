@@ -68,7 +68,7 @@ c.scrolling.bar = "never"
 c.content.tls.certificate_errors = "ask-block-thirdparty"
 
 # GENERAL
-c.downloads.location.directory = "~/dl"
+c.downloads.location.directory = "/mnt/workstations/dl"
 c.editor.command = ["nvim", "{}"]
 c.url.default_page = "https://homer.cmlabs.xyz"
 c.url.start_pages = ["https://homer.cmlabs.xyz"]
@@ -125,9 +125,12 @@ config.bind(
     "<space>x",
     "config-cycle statusbar.show always never;; config-cycle tabs.show always never",
 )
-config.bind("m", "spawn kitty yt-dlp -o ~/dl/vids/%(title)s.%(ext)s {url}")
 config.bind(
-    "M", "hint links spawn kitty yt-dlp -o ~/dl/vids/%(title)s.%(ext)s {hint-url}"
+    "m", "spawn kitty yt-dlp -o /mnt/workstations/dl/vids/%(title)s.%(ext)s {url}"
+)
+config.bind(
+    "M",
+    "hint links spawn kitty yt-dlp -o /mnt/workstations/dl/vids/%(title)s.%(ext)s {hint-url}",
 )
 # config.bind('M', 'hint links spawn mpv {hint-url}')
 

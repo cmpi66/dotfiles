@@ -2,4 +2,4 @@
 
 # just a small script so i wont have to waste a keybind on rofi drun for tor
 
-cd ~/dl/tor-browser/ && ./start-tor-browser.desktop
+cd /mnt/workstations/dl/tor-browser/ && ./start-tor-browser.desktop
