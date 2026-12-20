@@ -1,6 +1,6 @@
 hash -d cac=~/.cache 
 hash -d cf=~/.config 
-hash -d D=~/dl 
+hash -d D=/mnt/workstations/dl 
 hash -d rs=~/.local/share 
 hash -d M=/mnt/workstations/media 
 hash -d m=/mnt/workstations/music/ 

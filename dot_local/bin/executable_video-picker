@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # Video picker → play or delete
 
-file=$(fd -e mp4 -e mkv -e webm -e mov . "$HOME" -p -t f |
-  sed "s|^$HOME/||" |
+BASE="/mnt/workstations"
+
+# Bail out if the mount isn't there
+[ -d "$BASE" ] || {
+  notify-send "⚠ Video picker" "$BASE not mounted"
+  exit 1
+}
+
+file=$(fd -e mp4 -e mkv -e webm -e mov -t f . "$BASE" |
+  sed "s|^$BASE/||" |
   rofi -dmenu -i -theme clipboard.rasi -p "Select video") || exit 0
 
 [ -z "$file" ] && exit 0
@@ -10,10 +18,10 @@ file=$(fd -e mp4 -e mkv -e webm -e mov . "$HOME" -p -t f |
 case $(printf '%s\n' "Play" "Delete" | rofi -dmenu -i -theme clipboard.rasi -p "Action?") in
 Play | play | 'Play file')
   notify-send "🎥 Playing" "$file"
-  mpv --fullscreen "$HOME/$file"
+  mpv --fullscreen "$BASE/$file"
   ;;
 Delete | delete | 'Delete file')
   notify-send "🗑 Deleting" "$file"
-  rm -f -- "$HOME/$file"
+  rm -f -- "$BASE/$file"
   ;;
 esac

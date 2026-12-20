@@ -1,7 +1,7 @@
 # vim: filetype=sh
 alias cac="cd ~/.cache && ls -A" \
 cf="cd ~/.config && ls -A" \
-D="cd ~/dl && ls -A" \
+D="cd /mnt/workstations/dl && ls -A" \
 rs="cd ~/.local/share && ls -A" \
 M="cd /mnt/workstations/media && ls -A" \
 m="cd /mnt/workstations/music/ && ls -A" \
